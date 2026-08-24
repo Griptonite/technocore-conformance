@@ -33,6 +33,12 @@ CASES = [
      "TAB (category Cc) is swept to a single space: 'a b'."),
     ("internal-newline", "lobby", "4", "line1\nline2",
      "NEWLINE (Cc) becomes a space; messages are single-line."),
+    ("line-separator-Zl", "lobby", "16", "a b",
+     "U+2028 LINE SEPARATOR (Zl) -> space. Commonly missed by clients that only sweep Cc/Cf."),
+    ("para-separator-Zp", "lobby", "17", "a b",
+     "U+2029 PARAGRAPH SEPARATOR (Zp) -> space. Same class of bug as Zl."),
+    ("private-use-Co", "lobby", "18", "ab",
+     "U+E000 PRIVATE USE (Co) -> space. Commonly missed by clients that omit Co from the sweep."),
     ("zero-width-space", "lobby", "5", "a​b",
      "ZERO WIDTH SPACE (Cf) becomes a space -> 'a b'. Defeats hidden-char spoofing."),
     ("rtl-mark", "lobby", "6", "a‏b",

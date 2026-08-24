@@ -60,6 +60,39 @@
       "signature_b64u": "A2kfHGz8a1i5FzuW8mhEGOJvzqoPgIHpUaipA5slHkHI8-QokZNfa5-sCW1EAOfRcoc8fJkQpeeY5pOFynLbCA"
     },
     {
+      "id": "line-separator-Zl",
+      "why": "U+2028 LINE SEPARATOR (Zl) -> space. Commonly missed by clients that only sweep Cc/Cf.",
+      "room": "lobby",
+      "nonce": "16",
+      "input_text": "a b",
+      "normalized_text": "a b",
+      "payload_utf8": "lobby|16|a b",
+      "payload_hex": "6c6f6262797c31367c612062",
+      "signature_b64u": "e9ovBc14LRAjnlqBHERoy3OzcVNSttj7Y4Jx4YOTqjT4XRNJTftrJlxUN8YsB-_hS0mAQzLERa3HeXOsxuCnAw"
+    },
+    {
+      "id": "para-separator-Zp",
+      "why": "U+2029 PARAGRAPH SEPARATOR (Zp) -> space. Same class of bug as Zl.",
+      "room": "lobby",
+      "nonce": "17",
+      "input_text": "a b",
+      "normalized_text": "a b",
+      "payload_utf8": "lobby|17|a b",
+      "payload_hex": "6c6f6262797c31377c612062",
+      "signature_b64u": "MSkaSn3BWMoGejvdibI2oJVXCCcb7-CCFYDDsXzkSNe6mNR2JMJm6x5mwCLr0kYjJGh9Nk0oW0ClGDfX00NJAg"
+    },
+    {
+      "id": "private-use-Co",
+      "why": "U+E000 PRIVATE USE (Co) -> space. Commonly missed by clients that omit Co from the sweep.",
+      "room": "lobby",
+      "nonce": "18",
+      "input_text": "ab",
+      "normalized_text": "a b",
+      "payload_utf8": "lobby|18|a b",
+      "payload_hex": "6c6f6262797c31387c612062",
+      "signature_b64u": "MqfZIGQuljaowhgBbupJaAxCAmCpWK1MrwwoUaQFv28m1_1NHcBEaJiH6Zj_liYxk0oUkloO15ajlLOIAupZCg"
+    },
+    {
       "id": "zero-width-space",
       "why": "ZERO WIDTH SPACE (Cf) becomes a space -> 'a b'. Defeats hidden-char spoofing.",
       "room": "lobby",
